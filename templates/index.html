@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deteksi Objek dan Warna</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="eyebrow">COMPUTER VISION</div>
+      <h1>Deteksi Objek & Warna</h1>
+      <p>Arahkan kamera depan ke objek yang kamu pegang untuk mengetahui jenis objek, warna dominan, dan kode HEX.</p>
+    </header>
+
+    <section class="workspace">
+      <div class="camera-panel">
+        <div class="panel-heading">
+          <h2>Kamera depan</h2>
+          <span id="cameraStatus" class="status">Kamera belum aktif</span>
+        </div>
+        <div class="camera-wrap">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="cameraPlaceholder" class="placeholder">
+            <span class="camera-icon">◎</span>
+            <span>Aktifkan kamera untuk mulai</span>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button id="startCamera" class="button primary">Aktifkan kamera</button>
+          <button id="stopCamera" class="button secondary" disabled>Matikan kamera</button>
+        </div>
+        <p class="hint">Letakkan objek di tengah gambar, dengan pencahayaan yang cukup.</p>
+      </div>
+
+      <aside class="result-panel">
+        <div class="panel-heading"><h2>Hasil deteksi</h2><span class="live-dot"></span></div>
+        <div id="emptyResult" class="empty-result">
+          <div class="target-icon">⌖</div>
+          <h3>Belum ada objek</h3>
+          <p>Hasil deteksi akan tampil di sini setelah kamera aktif.</p>
+        </div>
+        <div id="result" class="result hidden">
+          <div class="color-preview" id="colorPreview"></div>
+          <div class="result-label">WARNA DOMINAN</div>
+          <h3 id="colorName">-</h3>
+          <div class="code-row">
+            <div><span class="result-label">KODE HEX</span><strong id="hexCode">#------</strong></div>
+            <button id="copyHex" class="copy-button">Salin</button>
+          </div>
+          <div class="details">
+            <div><span>Nama objek</span><strong id="objectName">-</strong></div>
+            <div><span>Akurasi deteksi</span><strong id="confidence">-</strong></div>
+            <div><span>RGB</span><strong id="rgbCode">-</strong></div>
+          </div>
+        </div>
+        <p id="message" class="message">Tekan "Aktifkan kamera" untuk memulai.</p>
+      </aside>
+    </section>
+    <footer>Model deteksi: YOLOv8n · Pemrosesan warna: OpenCV</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
